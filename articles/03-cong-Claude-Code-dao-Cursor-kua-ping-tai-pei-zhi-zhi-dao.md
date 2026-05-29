@@ -4,8 +4,6 @@
 
 问题不在 AI 本身，而在于每个工具有自己读取行为指南的方式。Claude Code 读的是项目根目录的 `CLAUDE.md`，Cursor 读的是 `.cursor/rules/` 下的 `.mdc` 文件，而有些工具支持的是 Skill 系统。好消息是，你不需要为每个工具写一套不同的指南——你只需要理解它们的配置机制，然后用同一套内容去适配。
 
----
-
 ## Claude Code：CLAUDE.md 为核心
 
 Claude Code 的配置路径最直接。项目根目录下的 `CLAUDE.md` 会被自动读取。你把 karpathy 四原则写在里面，每次对话开始时 AI 就会按这些原则行事。
@@ -32,8 +30,6 @@ Cursor 还支持个人级别的 Agent Skills 系统。将指南文件放入 `~/.
 三种工具（Claude Code 插件、Cursor .mdc 规则、Cursor SKILL.md）在格式上略有不同，但核心内容一模一样——都是那四条原则：编码前思考、简洁优先、精准修改、目标驱动执行。
 
 这就是"写一次，多处运行"的模式。你维护一份核心内容，然后根据目标工具打包成不同格式。Claude Code 的全局方案走插件格式、项目级方案就是项目根目录的纯 Markdown；Cursor 的项目级方案走 `.mdc` 加 frontmatter、全局方案走 `~/.cursor/skills/` 下的 SKILL.md。你不需要维护多个版本的内容，只需要维护一个转换流程。
-
----
 
 ## 实操：维护一份源文件，自动产出多种格式
 
